@@ -15,16 +15,9 @@ class CartPage:
             buttons[index].click()
 
     def proceed_to_checkout(self):
-        wait = WebDriverWait(self.driver, 20)  # increase timeout for reliability
+        wait = WebDriverWait(self.driver, 20)
 
-        # Wait for the button to be present in DOM
         checkout = wait.until(EC.presence_of_element_located(self.checkout_button))
-
-        # Scroll into view in case it is outside viewport
         self.driver.execute_script("arguments[0].scrollIntoView();", checkout)
-
-        # Wait until clickable
         checkout = wait.until(EC.element_to_be_clickable(self.checkout_button))
-
-        # Finally, click the checkout button
         checkout.click()
